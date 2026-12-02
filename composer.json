@@ -1,0 +1,74 @@
+{
+    "name": "zinxan/native-web",
+    "description": "Error tracking for Laravel websites and web apps, reported to NativeWatch.",
+    "keywords": [
+        "laravel",
+        "web",
+        "website",
+        "error-tracking",
+        "nativewatch"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "zinxan/native-core": "^0.2.3"
+    },
+    "conflict": {
+        "zinxan/native-desktop": "*",
+        "zinxan/native-mobile": "*"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.9",
+        "laravel/pint": "^1.27",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.8|^4.0|^5.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0|^5.0",
+        "pestphp/pest-plugin-type-coverage": "^3.0|^4.0|^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ZXN\\NativeWatch\\Web\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ZXN\\NativeWatch\\Web\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ZXN\\NativeWatch\\Web\\WebServiceProvider"
+            ],
+            "aliases": {
+                "NativeWatch": "ZXN\\NativeWatch\\Core\\Laravel\\NativeWatch"
+            }
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": [
+            "@test:lint",
+            "@test:types",
+            "@test:type-coverage",
+            "@test:unit"
+        ],
+        "test:lint": "pint --test",
+        "test:types": "phpstan analyse --memory-limit=1G",
+        "test:unit": "pest --compact",
+        "test:type-coverage": "pest --type-coverage --min=100"
+    },
+    "minimum-stability": "stable",
+    "homepage": "https://native.watch",
+    "support": {
+        "docs": "https://native.watch/docs",
+        "issues": "https://github.com/zinxan/native.web/issues",
+        "source": "https://github.com/zinxan/native.web"
+    }
+}
